@@ -1,0 +1,38 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">{{ __('Edit Area') }}</div>
+
+                <div class="card-body">
+                    <a href="{{route("areas.index")}}" class="btn btn-info mb-3">Back</a>
+                    <form method="POST" action="{{route("areas.update", $area->id)}}">
+                        @csrf
+                        @method("PUT")
+                        @session('success')
+                        <div class="alert alert-success">
+                            {{$value}}
+                        </div>
+                        @endsession
+
+                        <div class="mt-2">
+                            <label for="">Name:</label>
+                            <input type="text" name="name" class="form-control" value="{{$area->name}}">
+                            @error('name')
+                            <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="mt-2">
+                            <button class="btn btn-success">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
